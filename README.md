@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Abhinav Argal — Personal Portfolio
 
 Personal portfolio website for **Abhinav Argal**, Chief Executive Officer of **Viva Technologies** (Gwalior, Madhya Pradesh, India).
@@ -60,3 +61,6 @@ All personal details, organizational statistics, project case studies, services,
 
 - `https://projects.viva24.in/` failed DNS resolution during verification; Project 02 links to Viva Technologies' live Digital Product Directory at `https://services.viva24.in/`.
 - Only verified social profiles found on official Viva Technologies pages are included (Instagram, Facebook, YouTube, GitHub).
+=======
+# portfolio
+>>>>>>> 4ae8ac3b59ee63ed654917fbbb38afd571ce75a1
