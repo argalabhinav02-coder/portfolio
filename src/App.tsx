@@ -9,6 +9,7 @@ import { useTheme } from './hooks/useTheme';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
+import { updateSeoMetadata } from './utils/seo';
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
@@ -153,19 +154,13 @@ export default function App() {
 
   // Resolve route
   const projectMatch = pathname.startsWith('/work/') ? pathname.replace('/work/', '').replace(/\/$/, '') : null;
-  const activeProject = projectMatch ? PROJECTS.find((p) => p.slug === projectMatch) : null;
+  const activeProject = projectMatch ? PROJECTS.find((p) => p.slug === projectMatch) ?? null : null;
   const isContact = pathname.replace(/\/$/, '') === '/contact';
 
-  // Update document title dynamically per view
+  // Keep search and social metadata aligned with client-side navigation.
   useEffect(() => {
-    if (activeProject) {
-      document.title = `${activeProject.title} — Abhinav Argal · Viva Technologies`;
-    } else if (isContact) {
-      document.title = 'Contact — Abhinav Argal · CEO, Viva Technologies';
-    } else {
-      document.title = 'Abhinav Argal — CEO, Technology Leader & Digital Innovator';
-    }
-  }, [activeProject, isContact]);
+    updateSeoMetadata(pathname, activeProject);
+  }, [activeProject, pathname]);
 
   return (
     <div className="page-shell">

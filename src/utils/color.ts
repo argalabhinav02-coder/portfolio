@@ -7,7 +7,7 @@ export interface AccentPreset {
 
 export const ACCENT_PRESETS: AccentPreset[] = [
   { id: 'crimson', name: 'Crimson', hex: '#d80621', rgb: '216, 6, 33' },
-  { id: 'cobalt', name: 'Cobalt', hex: '#2f6bff', rgb: '47, 107, 255' },
+  { id: 'cobalt', name: 'Cobalt', hex: '#005691', rgb: '47, 107, 255' },
   { id: 'emerald', name: 'Emerald', hex: '#14b87a', rgb: '20, 184, 122' },
   { id: 'violet', name: 'Violet', hex: '#8b5cf6', rgb: '139, 92, 246' },
   { id: 'magenta', name: 'Magenta', hex: '#e5246f', rgb: '229, 36, 111' },

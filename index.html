@@ -1,34 +1,39 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en-IN" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abhinav Argal — Tech Entrepreneur & Digital Innovator</title>
+    <title>Abhinav Argal | CEO at Viva Technologies, Gwalior</title>
     <meta
       name="description"
-      content="Portfolio of Abhinav Argal, Chief Executive Officer of Viva Technologies in Gwalior, India. Technology leader & digital innovator building meaningful digital experiences and intelligent solutions for the future."
+      content="Abhinav Argal is CEO of Viva Technologies in Gwalior, India, leading digital products across technology, education, and business."
     />
     <meta name="author" content="Abhinav Argal" />
-    <meta name="theme-color" content="#0c0c0e" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#f1efea" />
+    <link rel="canonical" href="https://abhinavargal.in/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Abhinav Argal — Tech Entrepreneur &amp; Digital Innovator" />
+    <meta property="og:site_name" content="Abhinav Argal" />
+    <meta property="og:title" content="Abhinav Argal | CEO at Viva Technologies, Gwalior" />
     <meta
       property="og:description"
-      content="Technology leader & digital innovator building meaningful digital experiences and intelligent solutions at Viva Technologies."
+      content="Abhinav Argal is CEO of Viva Technologies in Gwalior, India, leading digital products across technology, education, and business."
     />
-    <meta property="og:image" content="/og-image.svg" />
+    <meta property="og:url" content="https://abhinavargal.in/" />
+    <meta property="og:image" content="https://abhinavargal.in/og-image.svg" />
+    <meta property="og:image:alt" content="Abhinav Argal, CEO of Viva Technologies" />
     <meta property="og:locale" content="en_IN" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Abhinav Argal — CEO, Viva Technologies" />
+    <meta name="twitter:title" content="Abhinav Argal | CEO at Viva Technologies, Gwalior" />
     <meta
       name="twitter:description"
-      content="Technology leader & digital innovator building meaningful digital experiences and intelligent solutions for the future."
+      content="Abhinav Argal is CEO of Viva Technologies in Gwalior, India, leading digital products across technology, education, and business."
     />
-    <meta name="twitter:image" content="/og-image.svg" />
+    <meta name="twitter:image" content="https://abhinavargal.in/og-image.svg" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -41,19 +46,22 @@
       href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
     />
 
-    <!-- Structured Data: Person & Organization -->
-    <script type="application/ld+json">
+    <!-- Structured data for the portfolio owner and organization -->
+    <script id="seo-structured-data" type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
             "@type": "Person",
+            "@id": "https://abhinavargal.in/#person",
             "name": "Abhinav Argal",
             "jobTitle": "Chief Executive Officer",
+            "description": "Abhinav Argal is Chief Executive Officer at Viva Technologies, based in Gwalior, Madhya Pradesh, India.",
+            "url": "https://abhinavargal.in/",
+            "image": "https://abhinavargal.in/images/abhinav-avatar.webp",
+            "email": "viva.abhinav@gmail.com",
             "worksFor": {
-              "@type": "Organization",
-              "name": "Viva Technologies",
-              "url": "https://viva24.in/"
+              "@id": "https://abhinavargal.in/#organization"
             },
             "address": {
               "@type": "PostalAddress",
@@ -61,20 +69,43 @@
               "addressRegion": "Madhya Pradesh",
               "addressCountry": "IN"
             },
-            "email": "mailto:vivatechgwl@gmail.com",
-            "url": "https://viva24.in/"
+            "knowsAbout": ["Website and digital experiences", "Software and business solutions", "Educational technology", "Digital transformation"],
+            "mainEntityOfPage": { "@id": "https://abhinavargal.in/#profile" }
           },
           {
             "@type": "Organization",
+            "@id": "https://abhinavargal.in/#organization",
             "name": "Viva Technologies",
             "url": "https://viva24.in/",
             "email": "vivatechgwl@gmail.com",
+            "sameAs": [
+              "https://www.instagram.com/VivaTechnologies",
+              "https://www.facebook.com/profile.php?id=61581369623250",
+              "https://www.youtube.com/@Viva_Technologies",
+              "https://github.com/vivatechgwl"
+            ],
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Gwalior",
               "addressRegion": "Madhya Pradesh",
               "addressCountry": "IN"
             }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://abhinavargal.in/#website",
+            "name": "Abhinav Argal",
+            "url": "https://abhinavargal.in/",
+            "inLanguage": "en-IN",
+            "publisher": { "@id": "https://abhinavargal.in/#organization" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://abhinavargal.in/#profile",
+            "name": "Abhinav Argal | CEO at Viva Technologies, Gwalior",
+            "url": "https://abhinavargal.in/",
+            "mainEntity": { "@id": "https://abhinavargal.in/#person" },
+            "isPartOf": { "@id": "https://abhinavargal.in/#website" }
           }
         ]
       }
