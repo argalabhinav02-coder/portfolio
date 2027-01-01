@@ -2,7 +2,7 @@ export interface ServiceItem {
   number: string;
   title: string;
   description: string;
-  previewLabel: string;
+  previewImage: string;
 }
 
 export interface TechOrbitItem {
@@ -17,28 +17,28 @@ export const SERVICES: ServiceItem[] = [
     title: 'Website & Digital Experiences',
     description:
       'Modern, responsive websites and digital interfaces designed around usability, performance and brand identity.',
-    previewLabel: 'WEB',
+    previewImage: '/images/project-viva-tech.webp',
   },
   {
     number: '02',
     title: 'Software & Business Solutions',
     description:
       'Digital platforms and institutional management systems that simplify complex business operations.',
-    previewLabel: 'SYSTEMS',
+    previewImage: '/images/project-marketplace.webp',
   },
   {
     number: '03',
     title: 'Educational Technology',
     description:
       'Technology-enabled learning experiences, online assessments and integrated academic platforms.',
-    previewLabel: 'EDTECH',
+    previewImage: '/images/project-digital-campus.webp',
   },
   {
     number: '04',
     title: 'Digital Transformation',
     description:
       'Helping organizations adopt modern technology, improve workflows and develop scalable digital ecosystems.',
-    previewLabel: 'SCALE',
+    previewImage: '/images/project-viva-mart.webp',
   },
 ];
 

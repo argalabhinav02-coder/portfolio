@@ -7,6 +7,7 @@ interface ExtrudedHeadingProps {
   maxFontPx?: number;
   minFontPx?: number;
   interactive?: boolean;
+  magnify?: boolean;
   fitToWidth?: boolean;
   ariaLabel?: string;
 }
@@ -18,6 +19,7 @@ export function ExtrudedHeading({
   maxFontPx = 280,
   minFontPx = 38,
   interactive = true,
+  magnify = false,
   fitToWidth = true,
   ariaLabel,
 }: ExtrudedHeadingProps) {
@@ -76,6 +78,7 @@ export function ExtrudedHeading({
   useEffect(() => {
     const el = textRef.current;
     if (!el) return;
+    const characters = Array.from(el.querySelectorAll<HTMLElement>('.extruded-char'));
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const applyShadow = (dx: number, dy: number, rx: number, ry: number) => {
@@ -146,6 +149,17 @@ export function ExtrudedHeading({
     };
 
     const onMove = (e: PointerEvent) => {
+      if (magnify && e.pointerType !== 'touch') {
+        const radius = 150;
+        characters.forEach((character) => {
+          const rect = character.getBoundingClientRect();
+          const dx = e.clientX - (rect.left + rect.width / 2);
+          const dy = e.clientY - (rect.top + rect.height / 2);
+          const proximity = Math.max(0, 1 - Math.hypot(dx, dy) / radius);
+          character.style.transform = `scale(${(1 + proximity * 0.3).toFixed(3)}, ${(1 + proximity * 0.6).toFixed(3)})`;
+        });
+      }
+
       const rect = el.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
@@ -160,6 +174,9 @@ export function ExtrudedHeading({
     };
 
     const onLeave = () => {
+      characters.forEach((character) => {
+        character.style.transform = 'scale(1, 1)';
+      });
       targetX = restDx;
       targetY = restDy;
       targetRx = 0;
@@ -175,7 +192,7 @@ export function ExtrudedHeading({
       window.removeEventListener('pointermove', onMove);
       document.removeEventListener('mouseleave', onLeave);
     };
-  }, [fontSize, interactive]);
+  }, [fontSize, interactive, magnify]);
 
   const Tag = as;
   const style: CSSProperties = {
@@ -190,7 +207,11 @@ export function ExtrudedHeading({
         style={style}
         aria-label={ariaLabel ?? text}
       >
-        {text}
+        {Array.from(text).map((character, index) => (
+          <span className="extruded-char" key={`${character}-${index}`} aria-hidden="true">
+            {character}
+          </span>
+        ))}
       </Tag>
     </div>
   );

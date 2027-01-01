@@ -75,7 +75,7 @@ export function ServicesSection() {
                 <p className="service-row__desc">{svc.description}</p>
 
                 <div className={`service-row__preview ${isActive ? 'is-visible' : ''}`}>
-                  <ServiceHoverPreview index={idx} title={svc.title} />
+                  <ServiceHoverPreview index={idx} title={svc.title} image={svc.previewImage} />
                 </div>
               </div>
             );

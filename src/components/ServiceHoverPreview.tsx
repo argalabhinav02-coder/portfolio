@@ -1,13 +1,11 @@
 interface ServiceHoverPreviewProps {
   index: number;
   title: string;
+  image: string;
 }
 
-const LABELS = ['WEB', 'SYSTEMS', 'EDTECH', 'SCALE'];
-
 /* Crisp studio-lit architectural floating preview cards recreating reference hover choreography */
-export function ServiceHoverPreview({ index }: ServiceHoverPreviewProps) {
-  const label = LABELS[index % LABELS.length];
+export function ServiceHoverPreview({ index, title, image }: ServiceHoverPreviewProps) {
 
   return (
     <div className={`svc-preview svc-preview--${index}`} aria-hidden="true">
@@ -40,7 +38,7 @@ export function ServiceHoverPreview({ index }: ServiceHoverPreviewProps) {
           <div className="svc-shape svc-shape--core" />
         </>
       )}
-      <span className="svc-preview__word">{label}</span>
+      <img className="svc-preview__image" src={image} alt={`${title} preview`} />
     </div>
   );
 }

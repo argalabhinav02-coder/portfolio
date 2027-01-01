@@ -42,6 +42,7 @@ export function HeroSection({ onExploreWork, onConnect }: HeroSectionProps) {
             maxFontPx={248}
             minFontPx={40}
             interactive
+            magnify
             fitToWidth
             ariaLabel={`${PROFILE.name} — ${PROFILE.title}`}
           />

@@ -469,23 +469,26 @@
   text-transform: uppercase;
   letter-spacing: 0.005em;
   color: var(--text-primary);
+  transform-origin: left center;
   transition: color 0.25s var(--ease-link), transform 0.3s var(--ease-link);
 }
 
 .service-row.is-hovered .service-row__title {
   color: #ffffff;
-  transform: translateX(4px);
+  transform: translateX(4px) scale(1.06);
 }
 
 .service-row__desc {
   font-size: 15.5px;
   line-height: 1.5;
   color: var(--text-muted);
-  transition: color 0.25s var(--ease-link);
+  transform-origin: left center;
+  transition: color 0.25s var(--ease-link), transform 0.3s var(--ease-link);
 }
 
 .service-row.is-hovered .service-row__desc {
   color: rgba(255, 255, 255, 0.94);
+  transform: scale(1.03);
 }
 
 .service-row__preview {

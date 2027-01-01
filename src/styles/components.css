@@ -469,6 +469,14 @@
   text-align: center;
 }
 
+.extruded-char {
+  display: inline-block;
+  white-space: pre;
+  transform: scale(1, 1);
+  transform-origin: center bottom;
+  transition: transform 110ms var(--ease-smooth);
+}
+
 .contact-card .extruded-text {
   color: var(--surface-card-text);
 }
@@ -592,15 +600,15 @@
   background-size: 28px 28px;
 }
 
-.svc-preview__word {
+.svc-preview__image {
   position: relative;
   z-index: 3;
-  font-family: var(--font-sans);
-  font-size: 38px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: rgba(34, 38, 52, 0.24);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 20px color-mix(in srgb, var(--accent) 26%, transparent);
+  width: 194px;
+  height: 122px;
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, 0.88);
+  border-radius: 4px;
+  box-shadow: 0 8px 20px rgba(20, 22, 30, 0.22);
 }
 
 .svc-shape {

@@ -13,10 +13,48 @@ import { ProjectDetailPage } from './pages/ProjectDetailPage';
 export default function App() {
   const { theme, toggleTheme } = useTheme();
   const { accent, accents, setAccentById } = useAccent();
+  const [showWarning, setShowWarning] = useState(false);
   const [pathname, setPathname] = useState<string>(() =>
     typeof window !== 'undefined' ? window.location.pathname : '/'
   );
   const lenisRef = useRef<Lenis | null>(null);
+  const warningTimeoutRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const showWarningToast = () => {
+      setShowWarning(true);
+      if (warningTimeoutRef.current !== null) window.clearTimeout(warningTimeoutRef.current);
+      warningTimeoutRef.current = window.setTimeout(() => setShowWarning(false), 1800);
+    };
+
+    const blockContextMenu = (event: MouseEvent) => {
+      event.preventDefault();
+      showWarningToast();
+    };
+
+    const blockInspectionShortcuts = (event: KeyboardEvent) => {
+      const key = event.key.toLowerCase();
+      const modifier = event.ctrlKey || event.metaKey;
+      const devToolsShortcut =
+        event.key === 'F12' ||
+        (modifier && event.shiftKey && ['i', 'j', 'c', 'k'].includes(key)) ||
+        (modifier && key === 'u') ||
+        (event.metaKey && event.altKey && ['i', 'j', 'c'].includes(key));
+
+      if (!devToolsShortcut) return;
+      event.preventDefault();
+      showWarningToast();
+    };
+
+    window.addEventListener('contextmenu', blockContextMenu);
+    window.addEventListener('keydown', blockInspectionShortcuts);
+
+    return () => {
+      window.removeEventListener('contextmenu', blockContextMenu);
+      window.removeEventListener('keydown', blockInspectionShortcuts);
+      if (warningTimeoutRef.current !== null) window.clearTimeout(warningTimeoutRef.current);
+    };
+  }, []);
 
   // Sync Lenis smooth scrolling cleanly with GSAP ScrollTrigger
   useEffect(() => {
@@ -160,6 +198,11 @@ export default function App() {
           onNavigateContact={() => navigateTo('/contact')}
           onScrollTop={handleScrollTop}
         />
+      )}
+      {showWarning && (
+        <div className="interaction-warning" role="status" aria-live="polite">
+          ⛔ Don't do that !
+        </div>
       )}
     </div>
   );

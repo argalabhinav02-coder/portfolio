@@ -15,15 +15,15 @@ export interface OrgStat {
 export const PROFILE = {
   name: 'Abhinav Argal',
   wordmark: 'ABHINAV ARGAL',
-  title: 'Chief Executive Officer, Viva Technologies',
-  shortTitle: 'CEO, Viva Technologies',
+  title: 'Viva Technologies',
+  shortTitle: 'Viva Technologies',
   heroDescription:
     'Technology leader & digital innovator building meaningful digital experiences and intelligent solutions for the future.',
   location: 'Gwalior, Madhya Pradesh, India',
   cityLabel: 'GWALIOR',
   timeZone: 'Asia/Kolkata',
   address: '53, Mayur Market, Thatipur, Gwalior, Madhya Pradesh, India',
-  email: 'vivatechgwl@gmail.com',
+  email: 'viva.abhinav@gmail.com',
   phone: '+91 94257-01888',
   whatsappUrl: 'https://api.whatsapp.com/send?phone=918962087556&text=Hello',
   website: 'https://viva24.in/',

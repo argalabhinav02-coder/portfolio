@@ -3,9 +3,10 @@ import { ACCENT_PRESETS, type AccentPreset } from '../utils/color';
 
 export function useAccent() {
   const [accent, setAccentState] = useState<AccentPreset>(() => {
-    if (typeof window === 'undefined') return ACCENT_PRESETS[0];
+    const defaultAccent = ACCENT_PRESETS.find((preset) => preset.id === 'cobalt') ?? ACCENT_PRESETS[0];
+    if (typeof window === 'undefined') return defaultAccent;
     const storedId = window.localStorage.getItem('aa-accent');
-    return ACCENT_PRESETS.find((p) => p.id === storedId) ?? ACCENT_PRESETS[0];
+    return ACCENT_PRESETS.find((preset) => preset.id === storedId) ?? defaultAccent;
   });
 
   useEffect(() => {

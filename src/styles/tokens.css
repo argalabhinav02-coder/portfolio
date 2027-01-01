@@ -5,8 +5,8 @@
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Default Accent (Switchable) */
-  --accent: #d80621;
-  --accent-rgb: 216, 6, 33;
+  --accent: #2f6bff;
+  --accent-rgb: 47, 107, 255;
 
   /* Fixed neutrals */
   --white: #ffffff;
