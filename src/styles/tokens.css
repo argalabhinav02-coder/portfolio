@@ -1,0 +1,96 @@
+:root {
+  /* Fonts */
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Default Accent (Switchable) */
+  --accent: #d80621;
+  --accent-rgb: 216, 6, 33;
+
+  /* Fixed neutrals */
+  --white: #ffffff;
+  --cream: #f6f1e8;
+
+  /* Layout metrics matching reference */
+  --container-max: 1440px;
+  --inner-max: 1360px;
+  --nav-height: 64px;
+  --page-pad-x: 64px;
+  --inset-margin: 12px;
+  --card-radius: 16px;
+  --pill-radius: 999px;
+
+  /* Motion curves measured from reference */
+  --ease-link: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme='dark'] {
+  --bg-page: #0c0c0e;
+  --bg-surface: #151519;
+  --bg-elevated: #1b1b21;
+  --bg-secondary: #1d1d24;
+  --bg-nav: rgba(12, 12, 14, 0.78);
+  --text-primary: #f2f0eb;
+  --text-muted: #8e8b85;
+  --border-hairline: rgba(242, 240, 235, 0.11);
+  --border-strong: rgba(242, 240, 235, 0.22);
+
+  /* Elevated dark cards (About & Contact) */
+  --surface-card-bg: #1b1b21;
+  --surface-card-text: #f2f0eb;
+  --surface-card-muted: #8e8b85;
+  --surface-card-border: rgba(242, 240, 235, 0.1);
+
+  /* Primary pill CTA */
+  --cta-bg: #f2f0eb;
+  --cta-text: #0c0c0e;
+  --cta-on-card-bg: #f2f0eb;
+  --cta-on-card-text: #0c0c0e;
+
+  /* Hero portrait backdrop */
+  --portrait-inner-bg: radial-gradient(circle at 50% 40%, #2a2a30 0%, #151519 100%);
+  --pill-bg: #151519;
+  --switcher-bg: rgba(18, 18, 22, 0.9);
+  --switcher-border: rgba(242, 240, 235, 0.14);
+}
+
+[data-theme='light'] {
+  --bg-page: #f1efea;
+  --bg-surface: #e8e5de;
+  --bg-elevated: #131315;
+  --bg-secondary: #17171c;
+  --bg-nav: rgba(241, 239, 234, 0.82);
+  --text-primary: #131315;
+  --text-muted: #6e6b65;
+  --border-hairline: rgba(19, 19, 21, 0.13);
+  --border-strong: rgba(19, 19, 21, 0.26);
+
+  /* Elevated cards remain dark cinematic surfaces in light mode */
+  --surface-card-bg: #131315;
+  --surface-card-text: #f6f1e8;
+  --surface-card-muted: #98938b;
+  --surface-card-border: rgba(246, 241, 232, 0.13);
+
+  /* Primary pill CTA */
+  --cta-bg: #131315;
+  --cta-text: #f2f0eb;
+  --cta-on-card-bg: #f6f1e8;
+  --cta-on-card-text: #131315;
+
+  /* Hero portrait backdrop */
+  --portrait-inner-bg: radial-gradient(circle at 50% 40%, #e8e5de 0%, #d4cfc5 100%);
+  --pill-bg: #e8e5de;
+  --switcher-bg: rgba(232, 229, 222, 0.92);
+  --switcher-border: rgba(19, 19, 21, 0.14);
+}
+
+@media (max-width: 809px) {
+  :root {
+    --page-pad-x: 20px;
+    --inset-margin: 8px;
+    --card-radius: 14px;
+  }
+}
